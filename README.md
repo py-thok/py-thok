@@ -1,6 +1,6 @@
 ## Hi there 👋
 
-<img align="right" width="205" src="./shizuku.svg" alt="Natsume Shizuku" />
+<img align="right" width="205" src="./shizuku.jpg" alt="Natsume Shizuku" />
 
 I am an undergraduate student majoring in Information Security at BUPT. You can call me **PYthok** (`/ˈpaɪθɒk/` or `/ˈpaɪθoʊk/`).
 
