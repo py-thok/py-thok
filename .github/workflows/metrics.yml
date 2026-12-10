@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Generate github-metrics.svg
         env:
@@ -27,8 +27,8 @@ jobs:
           INPUT_TEMPLATE: classic
           INPUT_BASE: header, activity, community, repositories, metadata
           INPUT_CONFIG_TIMEZONE: Asia/Shanghai
-          INPUT_PLUGIN_ISOCALENDAR: "yes"
-          INPUT_PLUGIN_ISOCALENDAR_DURATION: full-year
+          INPUT_CONFIG_DISPLAY: large
+          INPUT_CONFIG_PADDING: "0, 4"
           INPUT_PLUGIN_HABITS: "yes"
           INPUT_PLUGIN_HABITS_FROM: "200"
           INPUT_PLUGIN_HABITS_DAYS: "30"
@@ -49,8 +49,8 @@ jobs:
             -e INPUT_TEMPLATE \
             -e INPUT_BASE \
             -e INPUT_CONFIG_TIMEZONE \
-            -e INPUT_PLUGIN_ISOCALENDAR \
-            -e INPUT_PLUGIN_ISOCALENDAR_DURATION \
+            -e INPUT_CONFIG_DISPLAY \
+            -e INPUT_CONFIG_PADDING \
             -e INPUT_PLUGIN_HABITS \
             -e INPUT_PLUGIN_HABITS_FROM \
             -e INPUT_PLUGIN_HABITS_DAYS \
@@ -63,12 +63,21 @@ jobs:
             -c "sed -i 's/=> payload\.commits)/=> payload.commits ?? [])/' /metrics/source/plugins/habits/index.mjs && node /metrics/source/app/action/index.mjs"
           cp "$RUNNER_TEMP/renders/github-metrics.svg" github-metrics.svg
 
-      - name: Commit updated metrics
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: py-thok
+          github_token: ${{ secrets.METRICS_TOKEN }}
+          outputs: |
+            github-snake.svg?palette=github-light
+            github-snake-dark.svg?palette=github-dark
+
+      - name: Commit updated assets
         run: |
-          if ! git diff --quiet github-metrics.svg; then
+          git add github-metrics.svg github-snake.svg github-snake-dark.svg
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add github-metrics.svg
-            git commit -m "Update github-metrics.svg - [Skip GitHub Action]"
+            git commit -m "Update profile metrics and snake - [Skip GitHub Action]"
             git push
           fi

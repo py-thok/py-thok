@@ -4,7 +4,14 @@ I am an undergraduate student majoring in Information Security at BUPT. You can 
 
 我是一名来自北京邮电大学的信息安全专业本科生，你可以叫我PYthok（/ˈpaɪθɒk/ 或 /ˈpaɪθoʊk/）。
 
-<img align="center" src="/github-metrics.svg" alt="Metrics" width="600" />
+<p>
+  <img src="./github-metrics.svg" alt="Metrics" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./github-snake.svg" />
+    <img alt="GitHub contribution snake" src="./github-snake.svg" width="100%" />
+  </picture>
+</p>
 <!--
 **py-thok/py-thok** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
