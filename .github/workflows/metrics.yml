@@ -5,28 +5,70 @@ on:
   # Lines below let you run workflow manually and on each commit
   workflow_dispatch:
   push: {branches: ["master", "main"]}
+
+concurrency:
+  group: github-metrics
+  cancel-in-progress: false
+
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
-    environment: 
+    environment:
       name: production
     permissions:
       contents: write
     steps:
-      - uses: lowlighter/metrics@latest
-        with:
-          # Your GitHub token
-          # The following scopes are required:
-          #  - public_access (default scope)
-          # The following additional scopes may be required:
-          #  - read:org      (for organization related metrics)
-          #  - read:user     (for user related data)
-          #  - read:packages (for some packages related data)
-          #  - repo          (optional, if you want to include private repositories)
-          token: ${{ secrets.METRICS_TOKEN }}
+      - uses: actions/checkout@v4
 
-          # Options
-          user: py-thok
-          template: classic
-          base: header, activity, community, repositories, metadata
-          config_timezone: Asia/Shanghai
+      - name: Generate github-metrics.svg
+        env:
+          INPUT_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          INPUT_USER: py-thok
+          INPUT_TEMPLATE: classic
+          INPUT_BASE: header, activity, community, repositories, metadata
+          INPUT_CONFIG_TIMEZONE: Asia/Shanghai
+          INPUT_PLUGIN_ISOCALENDAR: "yes"
+          INPUT_PLUGIN_ISOCALENDAR_DURATION: full-year
+          INPUT_PLUGIN_HABITS: "yes"
+          INPUT_PLUGIN_HABITS_FROM: "200"
+          INPUT_PLUGIN_HABITS_DAYS: "30"
+          INPUT_PLUGIN_HABITS_FACTS: "yes"
+          INPUT_PLUGIN_HABITS_CHARTS: "yes"
+          INPUT_PLUGINS_ERRORS_FATAL: "yes"
+          INPUT_FILENAME: github-metrics.svg
+          INPUT_OUTPUT_ACTION: none
+        run: |
+          mkdir -p "$RUNNER_TEMP/renders"
+          chmod 777 "$RUNNER_TEMP/renders"
+          # Workaround: GitHub Events API removed PushEvent.payload.commits,
+          # causing lowlighter/metrics habits plugin to crash without a null guard.
+          docker run --rm --entrypoint sh \
+            -v "$RUNNER_TEMP/renders:/renders" \
+            -e INPUT_TOKEN \
+            -e INPUT_USER \
+            -e INPUT_TEMPLATE \
+            -e INPUT_BASE \
+            -e INPUT_CONFIG_TIMEZONE \
+            -e INPUT_PLUGIN_ISOCALENDAR \
+            -e INPUT_PLUGIN_ISOCALENDAR_DURATION \
+            -e INPUT_PLUGIN_HABITS \
+            -e INPUT_PLUGIN_HABITS_FROM \
+            -e INPUT_PLUGIN_HABITS_DAYS \
+            -e INPUT_PLUGIN_HABITS_FACTS \
+            -e INPUT_PLUGIN_HABITS_CHARTS \
+            -e INPUT_PLUGINS_ERRORS_FATAL \
+            -e INPUT_FILENAME \
+            -e INPUT_OUTPUT_ACTION \
+            ghcr.io/lowlighter/metrics:latest \
+            -c "sed -i 's/=> payload\.commits)/=> payload.commits ?? [])/' /metrics/source/plugins/habits/index.mjs && node /metrics/source/app/action/index.mjs"
+          cp "$RUNNER_TEMP/renders/github-metrics.svg" github-metrics.svg
+
+      - name: Commit updated metrics
+        run: |
+          if ! git diff --quiet github-metrics.svg; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add github-metrics.svg
+            git commit -m "Update github-metrics.svg - [Skip GitHub Action]"
+            git push
+          fi
