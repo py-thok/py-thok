@@ -5,8 +5,6 @@ I am an undergraduate student majoring in Information Security at BUPT. You can 
 我是一名来自北京邮电大学的信息安全专业本科生，你可以叫我PYthok（/ˈpaɪθɒk/ 或 /ˈpaɪθoʊk/）。
 
 <img align="center" src="/github-metrics.svg" alt="Metrics" width="600" />
-
-![py-thok's GitHub stats](https://github-readme-stats.vercel.app/api?username=py-thok&show_icons=true)
 <!--
 **py-thok/py-thok** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
