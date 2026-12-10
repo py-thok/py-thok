@@ -1,8 +1,15 @@
 ## Hi there 👋
 
-I am an undergraduate student majoring in Information Security at BUPT. You can call me PYthok (/ˈpaɪθɒk/ or /ˈpaɪθoʊk/).
+<img align="right" width="205" src="./shizuku.svg" alt="Natsume Shizuku" />
 
-我是一名来自北京邮电大学的信息安全专业本科生，你可以叫我PYthok（/ˈpaɪθɒk/ 或 /ˈpaɪθoʊk/）。
+I am an undergraduate student majoring in Information Security at BUPT. You can call me **PYthok** (`/ˈpaɪθɒk/` or `/ˈpaɪθoʊk/`).
+
+- Previously focused on cryptography, especially CTF Jeopardy, lattice-based cryptography, and secure multi-party computation (MPC).
+- Member of **BUPT Dubhe**.
+- Currently researching **Agentic RL**, **AI4S**, **diffusion models**, and other topics people care about at **RUC DataLab**.
+
+If you like [**Natsume Shizuku**](https://bgm.tv/character/31319), we're already good friends!
+<br clear="right" />
 
 <p>
   <img src="./github-metrics.svg" alt="Metrics" width="100%" />
@@ -12,17 +19,3 @@ I am an undergraduate student majoring in Information Security at BUPT. You can 
     <img alt="GitHub contribution snake" src="./github-snake.svg" width="100%" />
   </picture>
 </p>
-<!--
-**py-thok/py-thok** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
